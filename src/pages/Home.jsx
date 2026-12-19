@@ -5,6 +5,7 @@ import Navbar from '../component/Navbar.jsx';
 import Card from '../component/Card.jsx';
 import Footer from '../component/Footer.jsx';
 import backgroundImage from '../assets/backimage.jpg';
+import Chatbot from '../component/Chatbot.jsx';
 
 function Home() {
   const [user, setUser] = useState(null);
@@ -48,7 +49,7 @@ function Home() {
   return (
     <>
       <main
-        className="min-h-screen bg-[#1e1c1c] p-8 text-white"
+        className="min-h-screen bg-[#1e1c1c] p-4 sm:p-8 text-white"
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
 
@@ -77,9 +78,11 @@ function Home() {
           backgroundPosition: '0 0, center',
         }}
       >
-        <Navbar  />
-        <div className="flex gap-10 mt-10 m-20">
-          <div className="h-80 w-200 ml-10 rounded-2xl border border-gray-200 bg-white text-black shadow-lg">
+        <div className="max-sm:[&>nav]:flex-col max-sm:[&>nav]:gap-4 max-sm:[&>nav>div]:flex-wrap max-sm:[&>nav>div]:justify-center max-sm:[&>nav>div]:gap-3">
+          <Navbar />
+          </div>
+        <div className="mx-auto mt-10 flex w-full max-w-[1400px] flex-col gap-6 lg:flex-row">
+          <div className="w-full min-w-0 space-y-4 rounded-2xl border border-gray-200 bg-white p-4 text-black shadow-lg sm:p-6 lg:flex-[3] [&>h1]:p-0 [&>p]:p-0 [&>button]:ml-0">
             <h1 className="mt-3 pl-12 pr-20 p-4 text-gray-500">
               ACADEMIC PLANNING
             </h1>
@@ -102,7 +105,7 @@ function Home() {
               Take Assessment <span className="ml-2">→</span>
             </button>
           </div>
-          <div className="h-80 w-135  rounded-2xl border border-gray-200 bg-white p-6 text-black shadow-lg">
+          <div className="w-full min-w-0 rounded-2xl border border-gray-200 bg-white p-6 text-black shadow-lg lg:flex-[2]">
             <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">
               Live Recommendation Snapshot
             </p>
@@ -119,7 +122,7 @@ function Home() {
             </p>
           </div>
         </div>
-        <section id="features" className="scroll ">
+        <section id="features" className="scroll mx-auto mt-10 w-full max-w-[1400px] [&>h1]:ml-0 [&>h2]:ml-0">
           <h1 className="ml-30 text-3xl font-bold text-white">Core Features</h1>
 
           <h2 className="ml-30 font-bold text-white">
@@ -130,7 +133,7 @@ function Home() {
           <Card />
         </section>
 
-        <div className="m-10 ml-30 rounded-2xl  max-w-[1400px] border   border-gray-200 bg-white p-8 text-black shadow-lg">
+        <div className="mx-auto mt-10 w-full max-w-[1400px] rounded-2xl border border-gray-200 bg-white p-4 text-black shadow-lg sm:p-8">
           <h1 className="mb-6 text-3xl font-bold">How It Works</h1>
 
           <div className="grid grid-cols-1  gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -155,7 +158,8 @@ function Home() {
             </div>
           </div>
         </div>
-        <Footer></Footer>
+        <Chatbot></Chatbot>
+        <div className="max-sm:[&>footer]:mx-0 max-sm:[&>footer]:px-4 max-sm:[&>footer]:pb-24"><Footer /></div>
       </main>
     </>
   );

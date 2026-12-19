@@ -25,7 +25,7 @@ function Navbar( ) {
   e.preventDefault();
 
   try {
-    await fetch('http://localhost:3000/user/logout', {
+    await fetch('/api/user/logout', {
       method: 'POST',
       credentials: 'include',
     });
