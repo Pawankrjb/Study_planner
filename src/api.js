@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.DEV ? "http://localhost:3000" : "https://study-planner-backend-5e2r.onrender.com",
+    baseURL: import.meta.env.DEV ? "http://localhost:3000" : "/api",
   withCredentials: true,
 });
 
