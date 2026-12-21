@@ -30,7 +30,7 @@ function App() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/about" element={<About />} />
       <Route path="/feature" element={<Feature />} />
-      <Route path="/costomer" element={<Costomer />} />
+      <Route path="/costomer" element={<Smart_career />} />
       <Route path="/assessment" element={<Assessment />} />
       <Route path="/career-recommendation" element={<Smart_career />} />
       <Route path="/take-test" element={<TakeTest/>} />

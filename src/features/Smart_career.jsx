@@ -70,7 +70,12 @@ function Smart_career() {
 
       </section>
 
-      {recommendations.length === 0 ? (
+      {loading ? (
+        <p className="mt-10 text-center" role="status">Loading recommendations...</p>
+      ) : error ? (
+        <p className="mt-10 text-center text-red-400" role="alert">{error}</p>
+      ) : recommendations.length === 0 ? (
+      
 
         /* NO RECOMMENDATION */
         <section className="mx-auto mt-10 max-w-[1400px]">
@@ -212,7 +217,7 @@ function Smart_career() {
       )}
 
       {/* ABOUT RECOMMENDATION */}
-      <section className="mx-auto mt-12 max-w-[1400px]">
+      <section className="mx-auto mt-12 max-w-[1400px]" hidden={loading || Boolean(error)}>
 
         <div className="rounded-2xl border border-gray-200 bg-white p-8 text-black shadow-lg">
 

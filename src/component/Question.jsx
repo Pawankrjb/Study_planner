@@ -9,6 +9,9 @@ function Question() {
   const [question, setQuestion] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const submittingRef = React.useRef(false);
  
   useEffect(() => {
     const getquestion = async () => {
@@ -29,13 +32,17 @@ function Question() {
   const questionId = currentQuestion._id || currentQuestion.id;
 
  const handleNext = async () => {
+ if (submittingRef.current) return;
   if (currentIndex < question.length - 1) {
     setCurrentIndex(currentIndex + 1);
   } else {
+  submittingRef.current = true;
+  setIsSubmitting(true);
+  setSubmitError("");
     try {
       const res = await api.post('/assessment', {
         answers: answers,
-      });
+      }, { timeout: 110000 });
 
       console.log('ML Recommendation:', res.data);
       alert("Your test is submitted");
@@ -45,12 +52,16 @@ function Question() {
         'Assessment error:',
         error.response?.data || error.message
       );
+      setSubmitError("Could not confirm submission. Your answers are still here; you can retry.");
     }
+    submittingRef.current = false;
+    setIsSubmitting(false);
   }
 };
   const handlePrevious = () => {
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
+      setSubmitError("");
     }
   };
   return (
@@ -63,6 +74,8 @@ function Question() {
         <h1 className="mb-8 text-2xl font-bold text-gray-900">
           {currentQuestion.question}
         </h1>
+        {isSubmitting && <p role="status" aria-live="polite" className="my-3 text-gray-700">Preparing your recommendation. The service may take a minute to wake up. Please wait.</p>}
+        {submitError && <p role="alert" className="my-3 text-red-700">{submitError}</p>}
 
         <div className="space-y-3">
           {currentQuestion.options?.map((option) => (
@@ -76,6 +89,7 @@ function Question() {
             >
               <input
                 type="radio"
+                disabled={isSubmitting}
                 name={`question-${questionId}`}
                 value={option.id}
                 checked={answers[questionId] === option.id}
@@ -106,6 +120,7 @@ function Question() {
           <div className="mt-2 flex items-center justify-between  gap-70 ">
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => (window.location.href = '/')}
               className="rounded-xl border border-gray-300 px-5 py-3 font-semibold bg-black text-white hover:bg-white hover:text-black"
             >
@@ -116,7 +131,7 @@ function Question() {
               <button
                 type="button"
                 onClick={handlePrevious}
-                disabled={currentIndex === 0}
+                disabled={isSubmitting || currentIndex === 0}
                 className="rounded-xl border border-gray-300 px-5 py-3 font-semibold bg-black text-white hover:bg-white hover:text-black"
               >
                 Previous
@@ -128,10 +143,11 @@ function Question() {
 
               <button
                 type="button"
+                disabled={isSubmitting}
                 onClick={handleNext}
                 className="rounded-xl px-5 py-3 ml-3 border border-gray-300 font-semibold bg-black text-white hover:bg-white hover:text-black"
               >
-                {currentIndex === question.length - 1 ? 'Submit' : 'Next'}
+                {isSubmitting ? 'Submitting...' : currentIndex === question.length - 1 ? (submitError ? 'Retry' : 'Submit') : 'Next'}
               </button>
             </div>
           </div>

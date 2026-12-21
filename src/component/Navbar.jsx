@@ -65,7 +65,7 @@ function Navbar( ) {
           to="/costomer"
           className="text-gray-400 transition hover:text-white"
         >
-          Customer
+          Career
         </NavLink>
         <NavLink
           to="/login"
