@@ -1,9 +1,39 @@
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { useState } from 'react';
+import api from '../api';
 
 function Chatbot() {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const content = message.trim();
+    if (!content || loading) return;
+    const nextMessages = [...messages, { role: 'user', content }];
+    setMessages(nextMessages);
+    setMessage('');
+    setLoading(true);
+    setError('');
+    try {
+      const { data } = await api.post('/chat', { messages: nextMessages.slice(-21) });
+      setMessages((current) => [
+        ...current,
+        { role: 'assistant', content: data.reply },
+      ]);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          'Unable to get a response. Please try again.',
+      );
+      setMessages(messages);
+      setMessage(content);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -39,21 +69,35 @@ function Chatbot() {
             <p className="bg-black text-white rounded-lg p-3 ">
               Hello! How can I help you?
             </p>
+            {messages.map((item, index) => (
+              <p
+                key={index}
+                className={
+                  item.role === 'user'
+                    ? 'bg-gray-200 text-black rounded-lg p-3 mt-2'
+                    : 'bg-black text-white rounded-lg p-3 mt-2'
+                }
+              >
+                {item.content}
+              </p>
+            ))}
+            {loading && <p className="mt-2">Thinking...</p>}
+            {error && (
+              <p role="alert" className="text-red-600 mt-2">
+                {error}
+              </p>
+            )}
           </div>
 
           {/* Input + Send Button */}
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!message.trim()) return;
-
-              console.log(message);
-              setMessage('');
-            }}
+            onSubmit={handleSubmit}
             className="flex items-center gap-2 border-t border-gray-700 bg-black p-3"
           >
             <input
               type="text"
+              disabled={loading}
+              maxLength={4000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Type your message..."
@@ -62,6 +106,7 @@ function Chatbot() {
 
             <button
               type="submit"
+              disabled={loading}
               className="w-11 h-11 shrink-0 rounded-full bg-white text-black flex items-center justify-center"
             >
               <i className="bi bi-send-fill"></i>
